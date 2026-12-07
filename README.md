@@ -255,7 +255,7 @@ Additional features remain under development and are subject to further academic
 
 ## Developer
 
-**Jannelle Jean Dingal**
+**Jannelle**
 
 University of Mindanao  
 IT Professional Track 5  
