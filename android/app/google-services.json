@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "29404176238",
+    "project_id": "consultease-d05f3",
+    "storage_bucket": "consultease-d05f3.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:29404176238:android:7cec482964475f3b0f6b7f",
+        "android_client_info": {
+          "package_name": "com.example.consultease"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBq26e5-IKuSjWRopUsnZK0wTfrADLTU84"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
