@@ -1,0 +1,185 @@
+ConsultEase Firestore Rules Addition
+====================================
+
+This draft is for manual review only. Do not publish it automatically.
+
+The current workspace has no firestore.rules file, so this draft is not a
+replacement rules file.
+
+Insert the request block inside:
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    ...
+  }
+}
+
+The existing rules must already define verified() and faculty().
+
+REQUEST COLLECTION BLOCK
+------------------------
+
+match /consultation_requests/{requestId} {
+
+  function validRequest(data) {
+    return data.keys().hasAll([
+      'studentId',
+      'studentName',
+      'facultyId',
+      'facultyName',
+      'title',
+      'consultationType',
+      'preferredAt',
+      'durationMinutes',
+      'reason',
+      'status',
+      'createdAt'
+    ])
+    && data.keys().hasOnly([
+      'studentId',
+      'studentName',
+      'facultyId',
+      'facultyName',
+      'title',
+      'consultationType',
+      'preferredAt',
+      'durationMinutes',
+      'reason',
+      'status',
+      'createdAt',
+      'updatedAt'
+    ])
+    && data.studentId is string
+    && data.studentName is string
+    && data.facultyId is string
+    && data.facultyName is string
+    && data.title is string
+    && data.title.size() >= 3
+    && data.title.size() <= 100
+    && data.consultationType in [
+      'General',
+      'Academic Advising',
+      'Project Consultation',
+      'Thesis Consultation',
+      'Grade Consultation',
+      'Other'
+    ]
+    && data.preferredAt is timestamp
+    && data.durationMinutes is int
+    && data.durationMinutes in [30, 45, 60]
+    && data.reason is string
+    && data.reason.size() >= 5
+    && data.reason.size() <= 500
+    && data.status in [
+      'pending',
+      'approved',
+      'declined',
+      'cancelled'
+    ]
+    && data.createdAt is timestamp
+    && (
+      !data.keys().hasAny(['updatedAt'])
+      || data.updatedAt is timestamp
+    );
+  }
+
+  function validFacultyTarget(data) {
+    return exists(
+      /databases/$(database)/documents/users/$(data.facultyId)
+    )
+    && get(
+      /databases/$(database)/documents/users/$(data.facultyId)
+    ).data.role == 'faculty'
+    && get(
+      /databases/$(database)/documents/users/$(data.facultyId)
+    ).data.name == data.facultyName;
+  }
+
+  allow get, list: if verified()
+    && (
+      resource.data.studentId == request.auth.uid
+      || (
+        faculty()
+        && resource.data.facultyId == request.auth.uid
+      )
+    );
+
+  allow create: if verified()
+    && validRequest(request.resource.data)
+    && request.resource.data.studentId == request.auth.uid
+    && exists(
+      /databases/$(database)/documents/users/$(request.auth.uid)
+    )
+    && get(
+      /databases/$(database)/documents/users/$(request.auth.uid)
+    ).data.role == 'student'
+    && get(
+      /databases/$(database)/documents/users/$(request.auth.uid)
+    ).data.name == request.resource.data.studentName
+    && validFacultyTarget(request.resource.data)
+    && request.resource.data.status == 'pending'
+    && request.resource.data.preferredAt > request.time
+    && request.resource.data.createdAt == request.time
+    && !request.resource.data.keys().hasAny(['updatedAt']);
+
+  allow update: if verified()
+    && validRequest(request.resource.data)
+    && resource.data.status == 'pending'
+    && request.resource.data.diff(
+      resource.data
+    ).affectedKeys().hasOnly([
+      'status',
+      'updatedAt'
+    ])
+    && request.resource.data.keys().hasAll(['updatedAt'])
+    && request.resource.data.updatedAt == request.time
+    && (
+      (
+        faculty()
+        && resource.data.facultyId == request.auth.uid
+        && request.resource.data.status in [
+          'approved',
+          'declined'
+        ]
+      )
+      ||
+      (
+        exists(
+          /databases/$(database)/documents/users/$(request.auth.uid)
+        )
+        && get(
+          /databases/$(database)/documents/users/$(request.auth.uid)
+        ).data.role == 'student'
+        && resource.data.studentId == request.auth.uid
+        && request.resource.data.status == 'cancelled'
+      )
+    );
+
+  allow delete: if false;
+}
+
+USERS DIRECTORY PATCH
+---------------------
+
+Only replace the original allow get and allow list statements inside /users.
+Leave allow create, update, and delete unchanged.
+
+allow get: if verified()
+  && (
+    request.auth.uid == userId
+    || (
+      faculty()
+      && resource.data.role == 'student'
+    )
+    || resource.data.role == 'faculty'
+  );
+
+allow list: if verified()
+  && request.query.limit <= 100
+  && (
+    (
+      faculty()
+      && resource.data.role == 'student'
+    )
+    || resource.data.role == 'faculty'
+  );

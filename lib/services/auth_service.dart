@@ -1,11 +1,9 @@
-
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 
 class AuthService {
   final FirebaseAuth _auth = FirebaseAuth.instance;
-  final FirebaseFirestore _db =
-      FirebaseFirestore.instance;
+  final FirebaseFirestore _db = FirebaseFirestore.instance;
 
   Stream<User?> get authState => _auth.userChanges();
 
@@ -36,8 +34,7 @@ class AuthService {
     bool profileSaved = false;
 
     try {
-      final result =
-          await _auth.createUserWithEmailAndPassword(
+      final result = await _auth.createUserWithEmailAndPassword(
         email: cleanEmail,
         password: password,
       );
@@ -75,10 +72,7 @@ class AuthService {
     }
   }
 
-  Future<void> login({
-    required String email,
-    required String password,
-  }) async {
+  Future<void> login({required String email, required String password}) async {
     await _auth.signInWithEmailAndPassword(
       email: email.trim().toLowerCase(),
       password: password,
@@ -105,9 +99,7 @@ class AuthService {
   }
 
   Future<void> resetPassword(String email) async {
-    await _auth.sendPasswordResetEmail(
-      email: email.trim().toLowerCase(),
-    );
+    await _auth.sendPasswordResetEmail(email: email.trim().toLowerCase());
   }
 
   Future<void> logout() async {

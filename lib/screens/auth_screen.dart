@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 
@@ -141,14 +140,11 @@ class _AuthScreenState extends State<AuthScreen> {
           child: SingleChildScrollView(
             padding: const EdgeInsets.all(24),
             child: ConstrainedBox(
-              constraints: const BoxConstraints(
-                maxWidth: 430,
-              ),
+              constraints: const BoxConstraints(maxWidth: 430),
               child: Form(
                 key: _formKey,
                 child: Column(
-                  crossAxisAlignment:
-                      CrossAxisAlignment.stretch,
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
                     const Icon(
                       Icons.school_outlined,
@@ -182,8 +178,7 @@ class _AuthScreenState extends State<AuthScreen> {
                           border: OutlineInputBorder(),
                         ),
                         validator: (value) {
-                          final name =
-                              (value ?? '').trim();
+                          final name = (value ?? '').trim();
 
                           if (name.length < 2) {
                             return 'Enter your full name.';
@@ -220,39 +215,30 @@ class _AuthScreenState extends State<AuthScreen> {
 
                       if (_role == 'faculty')
                         const Padding(
-                          padding: EdgeInsets.only(
-                            bottom: 14,
-                          ),
+                          padding: EdgeInsets.only(bottom: 14),
                           child: Text(
                             'Faculty registration is '
                             'available only to approved '
                             'email addresses.',
-                            style: TextStyle(
-                              color: Colors.black87,
-                            ),
+                            style: TextStyle(color: Colors.black87),
                           ),
                         ),
                     ],
 
                     TextFormField(
                       controller: _emailController,
-                      keyboardType:
-                          TextInputType.emailAddress,
+                      keyboardType: TextInputType.emailAddress,
                       decoration: const InputDecoration(
                         labelText: 'Email Address',
                         border: OutlineInputBorder(),
                       ),
                       validator: (value) {
-                        final email =
-                            (value ?? '').trim();
+                        final email = (value ?? '').trim();
 
-                        final valid = RegExp(
-                          r'^[^@\s]+@[^@\s]+\.[^@\s]+$',
-                        ).hasMatch(email);
+                        final valid = RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$')
+                            .hasMatch(email);
 
-                        return valid
-                            ? null
-                            : 'Enter a valid email.';
+                        return valid ? null : 'Enter a valid email.';
                       },
                     ),
                     const SizedBox(height: 14),
@@ -262,8 +248,7 @@ class _AuthScreenState extends State<AuthScreen> {
                       obscureText: !_showPassword,
                       decoration: InputDecoration(
                         labelText: 'Password',
-                        border:
-                            const OutlineInputBorder(),
+                        border: const OutlineInputBorder(),
                         suffixIcon: IconButton(
                           icon: Icon(
                             _showPassword
@@ -272,8 +257,7 @@ class _AuthScreenState extends State<AuthScreen> {
                           ),
                           onPressed: () {
                             setState(() {
-                              _showPassword =
-                                  !_showPassword;
+                              _showPassword = !_showPassword;
                             });
                           },
                         ),
@@ -289,31 +273,23 @@ class _AuthScreenState extends State<AuthScreen> {
                     const SizedBox(height: 20),
 
                     FilledButton(
-                      onPressed: _loading
-                          ? null
-                          : submit,
+                      onPressed: _loading ? null : submit,
                       child: Padding(
-                        padding: const EdgeInsets.all(
-                          14,
-                        ),
+                        padding: const EdgeInsets.all(14),
                         child: Text(
                           _loading
                               ? 'Processing...'
                               : _registering
-                                  ? 'Register'
-                                  : 'Login',
+                              ? 'Register'
+                              : 'Login',
                         ),
                       ),
                     ),
 
                     if (!_registering)
                       TextButton(
-                        onPressed: _loading
-                            ? null
-                            : resetPassword,
-                        child: const Text(
-                          'Forgot Password?',
-                        ),
+                        onPressed: _loading ? null : resetPassword,
+                        child: const Text('Forgot Password?'),
                       ),
 
                     TextButton(
@@ -321,8 +297,7 @@ class _AuthScreenState extends State<AuthScreen> {
                           ? null
                           : () {
                               setState(() {
-                                _registering =
-                                    !_registering;
+                                _registering = !_registering;
                                 _message = '';
                               });
                             },
@@ -335,15 +310,11 @@ class _AuthScreenState extends State<AuthScreen> {
 
                     if (_message.isNotEmpty)
                       Padding(
-                        padding: const EdgeInsets.all(
-                          12,
-                        ),
+                        padding: const EdgeInsets.all(12),
                         child: Text(
                           _message,
                           textAlign: TextAlign.center,
-                          style: const TextStyle(
-                            color: Colors.black,
-                          ),
+                          style: const TextStyle(color: Colors.black),
                         ),
                       ),
                   ],

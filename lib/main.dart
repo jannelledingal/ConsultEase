@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_auth/firebase_auth.dart';
@@ -12,9 +11,7 @@ import 'screens/portal_screen.dart';
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
-  await Firebase.initializeApp(
-    options: DefaultFirebaseOptions.currentPlatform,
-  );
+  await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
 
   runApp(const ConsultEaseApp());
 }
@@ -29,12 +26,17 @@ class ConsultEaseApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
         useMaterial3: true,
-        colorSchemeSeed: Colors.indigo,
-        scaffoldBackgroundColor: Colors.white,
+        colorSchemeSeed: const Color(0xFF164B48),
+        scaffoldBackgroundColor: const Color(0xFFF7FAFA),
         appBarTheme: const AppBarTheme(
-          backgroundColor: Colors.indigo,
+          backgroundColor: Color(0xFF164B48),
           foregroundColor: Colors.white,
         ),
+        textTheme: ThemeData.light().textTheme.apply(
+          bodyColor: const Color(0xFF183B38),
+          displayColor: const Color(0xFF183B38),
+        ),
+        cardColor: const Color(0xFFEAF4F1),
       ),
       home: const AuthGate(),
     );
@@ -49,15 +51,12 @@ class AuthGate extends StatelessWidget {
     return StreamBuilder<User?>(
       stream: AuthService().authState,
       builder: (context, authSnapshot) {
-        if (authSnapshot.connectionState ==
-            ConnectionState.waiting) {
+        if (authSnapshot.connectionState == ConnectionState.waiting) {
           return const LoadingScreen();
         }
 
         if (authSnapshot.hasError) {
-          return const AccountErrorScreen(
-            message: 'Authentication failed.',
-          );
+          return const AccountErrorScreen(message: 'Authentication failed.');
         }
 
         final user = authSnapshot.data;
@@ -70,15 +69,13 @@ class AuthGate extends StatelessWidget {
           return const VerifyEmailScreen();
         }
 
-        return FutureBuilder<
-            DocumentSnapshot<Map<String, dynamic>>>(
+        return FutureBuilder<DocumentSnapshot<Map<String, dynamic>>>(
           future: FirebaseFirestore.instance
               .collection('users')
               .doc(user.uid)
               .get(),
           builder: (context, profileSnapshot) {
-            if (profileSnapshot.connectionState ==
-                ConnectionState.waiting) {
+            if (profileSnapshot.connectionState == ConnectionState.waiting) {
               return const LoadingScreen();
             }
 
@@ -98,11 +95,8 @@ class AuthGate extends StatelessWidget {
 
             final role = profile['role'];
 
-            if (role != 'faculty' &&
-                role != 'student') {
-              return const AccountErrorScreen(
-                message: 'Invalid account role.',
-              );
+            if (role != 'faculty' && role != 'student') {
+              return const AccountErrorScreen(message: 'Invalid account role.');
             }
 
             return PortalScreen(
@@ -121,21 +115,14 @@ class LoadingScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const Scaffold(
-      body: Center(
-        child: CircularProgressIndicator(),
-      ),
-    );
+    return const Scaffold(body: Center(child: CircularProgressIndicator()));
   }
 }
 
 class AccountErrorScreen extends StatelessWidget {
   final String message;
 
-  const AccountErrorScreen({
-    super.key,
-    required this.message,
-  });
+  const AccountErrorScreen({super.key, required this.message});
 
   @override
   Widget build(BuildContext context) {
@@ -146,15 +133,9 @@ class AccountErrorScreen extends StatelessWidget {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              const Icon(
-                Icons.error_outline,
-                size: 55,
-              ),
+              const Icon(Icons.error_outline, size: 55),
               const SizedBox(height: 16),
-              Text(
-                message,
-                textAlign: TextAlign.center,
-              ),
+              Text(message, textAlign: TextAlign.center),
               const SizedBox(height: 16),
               FilledButton(
                 onPressed: () async {
@@ -174,12 +155,10 @@ class VerifyEmailScreen extends StatefulWidget {
   const VerifyEmailScreen({super.key});
 
   @override
-  State<VerifyEmailScreen> createState() =>
-      _VerifyEmailScreenState();
+  State<VerifyEmailScreen> createState() => _VerifyEmailScreenState();
 }
 
-class _VerifyEmailScreenState
-    extends State<VerifyEmailScreen> {
+class _VerifyEmailScreenState extends State<VerifyEmailScreen> {
   bool checking = false;
   String message = '';
 
@@ -187,8 +166,7 @@ class _VerifyEmailScreenState
     setState(() => checking = true);
 
     try {
-      final verified =
-          await AuthService().checkEmailVerification();
+      final verified = await AuthService().checkEmailVerification();
 
       if (!mounted) return;
 
@@ -215,33 +193,24 @@ class _VerifyEmailScreenState
 
       if (!mounted) return;
 
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Verification email sent.'),
-        ),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(const SnackBar(content: Text('Verification email sent.')));
     } catch (_) {
       if (!mounted) return;
 
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text(
-            'Unable to send verification email.',
-          ),
-        ),
+        const SnackBar(content: Text('Unable to send verification email.')),
       );
     }
   }
 
   @override
   Widget build(BuildContext context) {
-    final email =
-        FirebaseAuth.instance.currentUser?.email ?? '';
+    final email = FirebaseAuth.instance.currentUser?.email ?? '';
 
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Verify Email'),
-      ),
+      appBar: AppBar(title: const Text('Verify Email')),
       body: Center(
         child: SingleChildScrollView(
           padding: const EdgeInsets.all(24),
@@ -256,16 +225,10 @@ class _VerifyEmailScreenState
               const SizedBox(height: 20),
               const Text(
                 'Verify your email address',
-                style: TextStyle(
-                  fontSize: 22,
-                  fontWeight: FontWeight.bold,
-                ),
+                style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
               ),
               const SizedBox(height: 12),
-              Text(
-                email,
-                textAlign: TextAlign.center,
-              ),
+              Text(email, textAlign: TextAlign.center),
               const SizedBox(height: 12),
               const Text(
                 'Open the verification link sent to '
@@ -274,18 +237,12 @@ class _VerifyEmailScreenState
               ),
               const SizedBox(height: 24),
               FilledButton(
-                onPressed: checking
-                    ? null
-                    : refreshVerification,
-                child: const Text(
-                  "I've Verified My Email",
-                ),
+                onPressed: checking ? null : refreshVerification,
+                child: const Text("I've Verified My Email"),
               ),
               TextButton(
                 onPressed: resendEmail,
-                child: const Text(
-                  'Resend Verification Email',
-                ),
+                child: const Text('Resend Verification Email'),
               ),
               TextButton(
                 onPressed: () async {
@@ -293,10 +250,7 @@ class _VerifyEmailScreenState
                 },
                 child: const Text('Logout'),
               ),
-              Text(
-                message,
-                textAlign: TextAlign.center,
-              ),
+              Text(message, textAlign: TextAlign.center),
             ],
           ),
         ),
