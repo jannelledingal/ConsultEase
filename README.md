@@ -1,276 +1,242 @@
 # ConsultEase
 ### Faculty–Student Consultation Scheduling and Management System
 
-ConsultEase is an Android mobile application developed using **Flutter and Dart**, with **Firebase Authentication** and **Cloud Firestore** for user management and data storage.
+ConsultEase is an Android mobile application developed using **Flutter and Dart**, with **Firebase Authentication** and **Cloud Firestore** for user management and real-time data synchronization.
 
-The application aims to improve how faculty members and students organize, schedule, and monitor academic consultations. It provides separate portals for faculty members and students, allowing authorized users to manage consultation records through a simple and accessible interface.
+The system is designed to simplify academic consultation scheduling between faculty members and students. It provides separate role-based portals where faculty members can manage consultation schedules, set availability, and review student requests, while students can request consultations, monitor request statuses, and view their scheduled appointments.
 
-ConsultEase is developed as an academic project for **IT Professional Track 5** at the **University of Mindanao**.
+## Features
 
----
+### Authentication and User Management
+- Student and Faculty account registration
+- Email verification using Firebase Authentication
+- Faculty authorization through a Firestore allowlist
+- Automatic role-based login and navigation
+- Persistent authenticated sessions
+- Secure access through Firestore Security Rules
 
-## Project Objectives
+### Faculty Dashboard
+- Overview of upcoming consultations
+- Completed consultation statistics
+- Pending student request counter
+- Total consultation counter
+- Upcoming consultation previews
+- Weekly consultation activity chart
+- Quick navigation to consultation management, student requests, and faculty availability
 
-The main objective of ConsultEase is to develop a mobile application that simplifies academic consultation scheduling and management.
+### Student Dashboard
+- Upcoming consultation overview
+- Completed consultation statistics
+- Pending and approved request counters
+- Upcoming consultation previews
+- Access to consultation records and requests
 
-Specifically, the project aims to:
+### Consultation Management
+- Create individual consultations
+- Schedule group consultations for multiple students
+- Select consultation type, date, time, and duration
+- Add consultation titles and notes
+- Edit and delete permitted consultation records
+- Mark consultations as completed
+- Display consultation statuses
+- Search consultations by title or student name
+- Filter by status, consultation type, and date
+- Clear filters to restore the complete list
+- Real-time consultation updates through Firestore
 
-1. Provide secure account registration, authentication, and email verification.
-2. Automatically direct faculty members and students to their respective portals.
-3. Allow faculty members to create, view, update, and delete consultation appointments.
-4. Allow students to view their assigned consultations.
-5. Maintain consultation records using Firebase Cloud Firestore.
-6. Develop an organized, user-friendly interface for Android devices.
-7. Expand the system to support consultation requests, scheduling, and appointment tracking.
+### Faculty Availability
+- Configure available consultation days
+- Set consultation start and end times
+- Save and update weekly availability
+- Validate schedules against configured availability
+- Check for basic consultation scheduling conflicts
 
----
+### Student Consultation Requests
+- Browse registered Faculty accounts
+- Select a Faculty member
+- Enter consultation title, type, preferred schedule, duration, and reason
+- Submit consultation requests
+- Track pending, approved, declined, and cancelled requests
+- Cancel pending requests
+
+### Faculty Request Management
+- View student consultation requests in real time
+- Review student concerns and preferred schedules
+- Approve or decline pending requests
+- Display updated request statuses
+
+**Current workflow:** Faculty approval updates the Student's request status. The Faculty member then creates the actual consultation appointment separately.
 
 ## Technologies Used
 
 | Technology | Purpose |
 |---|---|
-| Flutter | Mobile application development |
-| Dart | Application programming language |
-| Firebase Authentication | Account management and email verification |
-| Cloud Firestore | Cloud database and consultation records |
-| Firebase Security Rules | Role-based database access |
+| Flutter | Android application development |
+| Dart | Application logic and UI |
+| Firebase Authentication | Registration, login, and email verification |
+| Cloud Firestore | Consultation records, availability, requests, and user profiles |
+| Firestore Security Rules | Role-based data access |
 | Visual Studio Code | Development environment |
-| Android SDK | Android application building and testing |
 | Git and GitHub | Version control and source code management |
 
----
+## Firebase Collections
 
-## Implemented Features
-
-### 1. User Authentication
-- Account registration and login
-- Email verification
-- Password reset
-- Persistent authentication sessions
-- Automatic role-based navigation
-
-### 2. Faculty Portal
-- Dedicated faculty dashboard
-- View consultation records
-- Create consultation appointments
-- Edit consultation information
-- Delete consultation records
-- Mark consultations as completed
-- Select registered students when scheduling appointments
-
-### 3. Student Portal
-- Dedicated student dashboard
-- View assigned consultations
-- Access consultation details
-- Role-restricted consultation access
-
-### 4. Consultation Management (CRUD)
-
-ConsultEase supports the four fundamental database operations:
-
-| Operation | Description |
+| Collection | Description |
 |---|---|
-| Create | Faculty members create consultation appointments |
-| Read | Authorized users view consultation details |
-| Update | Faculty members modify existing consultation records |
-| Delete | Faculty members remove consultation appointments |
+| `users` | Student and Faculty profiles |
+| `faculty_allowlist` | Authorized Faculty registration emails |
+| `faculty_availability` | Faculty weekly availability schedules |
+| `consultations` | Individual and group consultation records |
+| `consultation_requests` | Student-initiated consultation requests |
 
-Consultation records are stored in Cloud Firestore.
+The project may also contain earlier development files and collections that are not part of the current active workflow.
 
-### 5. Role-Based Access Control
-- Faculty and Student roles
-- Faculty account approval through a Firestore allowlist
-- Automatic identification of user roles
-- Firestore Security Rules to restrict unauthorized access
+## Consultation Types
 
----
+- General
+- Academic Advising
+- Project Consultation
+- Thesis Consultation
+- Grade Consultation
+- Other
 
-## Planned Features
+## Application Workflow
 
-The following features are included in the proposed system design and are intended for future development:
+### Faculty
+1. Register using an authorized Faculty email.
+2. Verify the email address and log in.
+3. Configure consultation availability.
+4. Create individual or group consultations.
+5. Review and respond to Student consultation requests.
+6. Manage consultation records and completed sessions.
+7. Monitor consultation activity through dashboard summaries.
 
-- Faculty availability management
-- Student-initiated consultation requests
-- Faculty approval and rejection of requests
-- Consultation invitations and student responses
-- Consultation rescheduling
-- Multiple-student scheduling
-- Searchable Faculty and Student directories
-- Advanced dashboard statistics and charts
-- Appointment status filters
-- In-app notifications and consultation updates
-- Schedule conflict detection
+### Student
+1. Register and verify an email address.
+2. Log in to the Student Dashboard.
+3. View assigned consultations.
+4. Select a Faculty member and submit a consultation request.
+5. Monitor the request status.
+6. View scheduled consultations once created by Faculty.
 
-These features are not yet part of the completed prototype.
-
----
-
-## System Workflow
-
-### Faculty Workflow
-
-1. Register or log in using an authorized Faculty account.
-2. Complete email verification.
-3. Access the Faculty Dashboard.
-4. Open Consultation Management.
-5. Select a registered student.
-6. Enter the consultation title, schedule, duration, and notes.
-7. Save the appointment to Cloud Firestore.
-8. View, update, complete, or delete consultation records as needed.
-
-### Student Workflow
-
-1. Register as a Student.
-2. Verify the registered email address.
-3. Log in to ConsultEase.
-4. Access the Student Dashboard.
-5. View consultation appointments assigned by faculty members.
-
----
-
-## Project Structure
-
-```text
-consultease/
-├── android/
-├── ios/
-├── lib/
-│   ├── models/
-│   │   └── consultation.dart
-│   ├── screens/
-│   │   ├── auth_screen.dart
-│   │   ├── consultations_screen.dart
-│   │   └── portal_screen.dart
-│   ├── services/
-│   │   ├── auth_service.dart
-│   │   └── consultation_service.dart
-│   ├── firebase_options.dart
-│   └── main.dart
-├── test/
-│   └── widget_test.dart
-├── pubspec.yaml
-└── README.md
-```
-
----
-
-## Installation and Setup
+## Project Setup
 
 ### Prerequisites
 
-Install the following tools:
-
 - Flutter SDK
 - Dart SDK
+- Android SDK and an Android device or emulator
 - Visual Studio Code or Android Studio
-- Android SDK
-- Git
-- Firebase CLI and FlutterFire CLI for Firebase configuration
+- Firebase project configured for the application
 
-### 1. Clone the Repository
+### Installation
+
+**1. Clone the repository**
 
 ```bash
 git clone https://github.com/jannelledingal/ConsultEase.git
+```
+
+**2. Open the project**
+
+```bash
 cd ConsultEase
 ```
 
-### 2. Install Dependencies
+**3. Install dependencies**
 
 ```bash
 flutter pub get
 ```
 
-### 3. Configure Firebase
+**4. Configure Firebase**
 
-ConsultEase requires a Firebase project with:
+Ensure the project is connected to the intended Firebase project and has the required Firebase configuration for the target platform.
 
-- Firebase Authentication enabled for Email/Password
-- Cloud Firestore configured
-- Appropriate Firestore Security Rules
-- Authorized Faculty accounts and allowlist entries
+Enable Firebase Authentication, Cloud Firestore, and the appropriate Firestore Security Rules.
 
-Use FlutterFire CLI to configure the application with your own Firebase project:
+Faculty accounts must be authorized in the `faculty_allowlist` collection before registration.
 
-```bash
-flutterfire configure
-```
+**5. Connect an Android device**
 
-The Firebase configuration must match the Android application identifier.
-
-### 4. Connect an Android Device
-
-Enable Developer Options and USB Debugging on your Android device.
-
-Check connected devices:
+Enable USB debugging and connect the device to the computer.
 
 ```bash
 flutter devices
 ```
 
-### 5. Run the Application
+**6. Run the application**
 
 ```bash
 flutter run
 ```
 
-To select a specific device:
+### Build Android APK
 
 ```bash
-flutter run -d DEVICE_ID
+flutter build apk --debug
 ```
 
-Replace `DEVICE_ID` with the identifier shown by `flutter devices`.
+The generated APK is located at:
 
----
+```text
+build/app/outputs/flutter-apk/app-debug.apk
+```
 
 ## Testing and Validation
 
-The current prototype has been tested on an Android smartphone running Xiaomi HyperOS.
+ConsultEase has undergone automated Flutter analysis, unit/widget testing, and Android debug APK build validation.
 
-The following operations were successfully tested:
+| Test | Result |
+|---|---|
+| `flutter analyze` | Passed — no issues found |
+| `flutter test` | Passed — 20 tests |
+| `flutter build apk --debug` | Successful |
+| Android device testing | Conducted on a Xiaomi Android device |
+| Live Firebase functionality | Manually checked during development |
 
-- Faculty account login
-- Student account login
-- Automatic role-based portal navigation
-- Consultation creation
-- Consultation record retrieval
-- Consultation editing
-- Consultation deletion
-- Student viewing of assigned consultations
-- Cloud Firestore data synchronization
+The automated tests cover consultation models, request validation, role restrictions, status transitions, dashboard calculations, consultation filtering, and selected UI components.
 
-The project also passed the Flutter analysis and unit tests during initial development.
+The project includes testing and implementation reports for additional technical details.
 
----
+## Current Limitations and Future Enhancements
 
-## Current Development Status
+The following functionality is proposed for future development:
 
-**Functional prototype — Core CRUD implemented and tested**
+- Faculty-initiated invitations requiring Student confirmation
+- Individual response tracking for group invitations
+- Student acceptance or rejection of Faculty invitations
+- Alternative schedule proposals and rescheduling workflows
+- Automatic creation of confirmed appointments after request approval
+- In-app notification center for scheduling updates
+- Searchable Faculty and Student directories
+- Expanded consultation history and cancellation management
 
-The application currently supports basic authentication, Faculty and Student portals, and consultation management.
+These features are part of the proposed system design but are not fully implemented in the current application.
 
-Additional features remain under development and are subject to further academic review and project requirements.
+## Firebase Plan
 
----
+The current application is intended to operate using the **Firebase Spark (Free) plan**.
+
+The active consultation workflows use Firebase Authentication and direct Cloud Firestore operations. Cloud Functions are not required for the implemented Student request and Faculty review workflow.
+
+## Project Documentation
+
+Additional project documents are available in the repository:
+
+- `IMPLEMENTATION_REPORT.md`
+- `TEST_REPORT.md`
+- `DASHBOARD_UPGRADE_REPORT.md`
+- `FIRESTORE_RULES_ADDITION.txt`
 
 ## Developer
 
-**Jannelle**
+**Jannelle Jean Dingal**
 
-University of Mindanao  
-IT Professional Track 5  
-Academic Year 2026–2027
+## Project Status
 
-**GitHub:** https://github.com/jannelledingal
+**Functional prototype — tested and demonstrated**
 
----
+ConsultEase currently supports role-based authentication, Faculty Availability, individual and group consultation scheduling, Student requests, Faculty approval and decline, consultation management, dashboard statistics, and consultation filtering.
 
-## Project Purpose
-
-ConsultEase is developed for educational and academic purposes as part of a course project.
-
-The application demonstrates Flutter mobile development, Firebase integration, user authentication, role-based access control, and cloud-based CRUD operations.
-
----
-
-*ConsultEase — Making academic consultations easier to organize and manage.*
+The application is under continued development to align the complete implementation with the proposed academic consultation workflow.
