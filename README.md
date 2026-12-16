@@ -231,7 +231,7 @@ Additional project documents are available in the repository:
 
 ## Developer
 
-**Jannelle Jean Dingal**
+**Jannelle Dingal**
 
 ## Project Status
 
@@ -239,4 +239,4 @@ Additional project documents are available in the repository:
 
 ConsultEase currently supports role-based authentication, Faculty Availability, individual and group consultation scheduling, Student requests, Faculty approval and decline, consultation management, dashboard statistics, and consultation filtering.
 
-The application is under continued development to align the complete implementation with the proposed academic consultation workflow.
+
