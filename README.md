@@ -8,7 +8,7 @@ The system is designed to simplify academic consultation scheduling between facu
 #Sample UI views
 # Sample UI Views
 
-### Authentication
+### Landing Page & Authentication
 <p align="center">
   <img width="200" alt="Login Screen" src="https://github.com/user-attachments/assets/a4eba450-d369-4234-a249-7cc8f811d1be" />
 </p>
