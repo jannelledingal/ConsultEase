@@ -6,7 +6,7 @@ ConsultEase is an Android mobile application developed using **Flutter and Dart*
 The system is designed to simplify academic consultation scheduling between faculty members and students. It provides separate role-based portals where faculty members can manage consultation schedules, set availability, and review student requests, while students can request consultations, monitor request statuses, and view their scheduled appointments.
 
 #Sample UI views
-<img width="912" height="2026" alt="image" src="https://github.com/user-attachments/assets/a4eba450-d369-4234-a249-7cc8f811d1be" />
+<img width="100" height="150" alt="image" src="https://github.com/user-attachments/assets/a4eba450-d369-4234-a249-7cc8f811d1be" />
 ---
 <img width="912" height="2026" alt="image" src="https://github.com/user-attachments/assets/d5e401b0-a392-4d94-a62e-f4d915ae2fbb" />
 <img width="912" height="2026" alt="image" src="https://github.com/user-attachments/assets/f628563b-7958-4c64-bf9b-408fffa22e9a" />
