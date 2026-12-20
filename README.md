@@ -6,17 +6,29 @@ ConsultEase is an Android mobile application developed using **Flutter and Dart*
 The system is designed to simplify academic consultation scheduling between faculty members and students. It provides separate role-based portals where faculty members can manage consultation schedules, set availability, and review student requests, while students can request consultations, monitor request statuses, and view their scheduled appointments.
 
 #Sample UI views
-<img width="100" height="150" alt="image" src="https://github.com/user-attachments/assets/a4eba450-d369-4234-a249-7cc8f811d1be" />
+# Sample UI Views
+
+### Authentication
+<p align="center">
+  <img width="200" alt="Login Screen" src="https://github.com/user-attachments/assets/a4eba450-d369-4234-a249-7cc8f811d1be" />
+</p>
+
 ---
-<img width="912" height="2026" alt="image" src="https://github.com/user-attachments/assets/d5e401b0-a392-4d94-a62e-f4d915ae2fbb" />
-<img width="912" height="2026" alt="image" src="https://github.com/user-attachments/assets/f628563b-7958-4c64-bf9b-408fffa22e9a" />
-<img width="912" height="2026" alt="image" src="https://github.com/user-attachments/assets/d84ba788-7eb2-4472-ba6e-cedb362fda7b" />
-<img width="912" height="2026" alt="image" src="https://github.com/user-attachments/assets/5f78f77f-ff68-4b68-8cca-bbc514491f36" />
+
+### Faculty Views
+
+| Dashboard | Manage Consultations | Student Requests | Faculty Availability |
+| :---: | :---: | :---: | :---: |
+| <img width="200" alt="Faculty Dashboard" src="https://github.com/user-attachments/assets/d5e401b0-a392-4d94-a62e-f4d915ae2fbb" /> | <img width="200" alt="Manage Consultations" src="https://github.com/user-attachments/assets/f628563b-7958-4c64-bf9b-408fffa22e9a" /> | <img width="200" alt="Student Requests" src="https://github.com/user-attachments/assets/d84ba788-7eb2-4472-ba6e-cedb362fda7b" /> | <img width="200" alt="Faculty Availability" src="https://github.com/user-attachments/assets/5f78f77f-ff68-4b68-8cca-bbc514491f36" /> |
+
 ---
-<img width="912" height="2026" alt="image" src="https://github.com/user-attachments/assets/5cdb7966-c8ab-4edb-8875-42a493324674" />
-<img width="912" height="2026" alt="image" src="https://github.com/user-attachments/assets/da9ce687-d1b6-4d88-8d0d-ac46fb797e87" />
-<img width="912" height="2026" alt="image" src="https://github.com/user-attachments/assets/3e1383ab-568b-46a3-b21e-f84b9880d153" />
-<img width="912" height="2026" alt="image" src="https://github.com/user-attachments/assets/d6f072a6-7f0e-41d0-acef-033713210efb" />
+
+### Student Views
+
+| Dashboard | My Consultations | Request Modal | My Requests |
+| :---: | :---: | :---: | :---: |
+| <img width="200" alt="Student Dashboard" src="https://github.com/user-attachments/assets/5cdb7966-c8ab-4edb-8875-42a493324674" /> | <img width="200" alt="My Consultations" src="https://github.com/user-attachments/assets/da9ce687-d1b6-4d88-8d0d-ac46fb797e87" /> | <img width="200" alt="Request Consultation" src="https://github.com/user-attachments/assets/3e1383ab-568b-46a3-b21e-f84b9880d153" /> | <img width="200" alt="My Consultation Requests" src="https://github.com/user-attachments/assets/d6f072a6-7f0e-41d0-acef-033713210efb" /> |
+
 
 
 
